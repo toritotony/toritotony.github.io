@@ -1,28 +1,30 @@
-# Node.js dependencies
-node_modules/
+# Local archives and saved designs
+/archive/
 
-# Python virtual environment
-venv/
-dist/
+# Local Node.js tooling (the portfolio is a static site)
+/node_modules/
+/server.js
+/package.json
+/package-lock.json
+/yarn.lock
 
-# Environment configuration file
+# Python environments and generated output
+/venv/
+/.venv/
+/dist/
+/public/build/
+
+# Local environment configuration
 config.env
+.env
+.env.*
 
-# Logs and Debug files
+# Logs, temporary files, and caches
 *.log
-
-# Temporary files and cache
 *.tmp
 *.cache
 
-# Compiled files and binaries
+# Compiled files and OS metadata
 *.out
 *.exe
 .DS_Store
-
-# Ignore package-lock and yarn-lock files (optional)
-package-lock.json
-yarn.lock
-
-dist/
-public/build/

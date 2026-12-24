@@ -1,120 +1,1701 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio for Anthony Wolfe">
-    <title>Anthony's Portfolio Home Page</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Anthony Wolfe | Software Development, Data Science &amp; Applied Mathematics</title>
+
+  <meta
+    name="description"
+    content="Anthony Wolfe’s software, data science, and applied mathematics projects, including public-sector data pipelines, conservation mapping, and airport gate optimization."
+  >
+
+  <style>
+    :root {
+      --navy: #10243a;
+      --navy-light: #193650;
+      --teal: #11766f;
+      --teal-light: #dff3f0;
+      --white: #ffffff;
+      --background: #f5f7fa;
+      --section-muted: #eaf0f5;
+      --surface: #ffffff;
+      --text: #243447;
+      --muted: #526476;
+      --border: #dce3ea;
+      --shadow: 0 12px 32px rgba(16, 36, 58, 0.07);
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: var(--navy);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--teal);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--teal);
+    }
+
+    .nav-cta {
+      background: var(--navy);
+      color: white !important;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    /* Hero */
+
+    .hero {
+      background: var(--navy);
+      color: white;
+      padding: 92px 0 88px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 50%;
+      right: -100px;
+      top: -150px;
+      box-shadow:
+        0 0 0 45px rgba(255, 255, 255, 0.025),
+        0 0 0 90px rgba(255, 255, 255, 0.02);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 0.75fr;
+      gap: 65px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      color: #77d7ce;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5.5vw, 4.4rem);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+      max-width: 750px;
+    }
+
+    .hero h1 span {
+      color: #77d7ce;
+    }
+
+    .hero-description {
+      color: #d0dbe5;
+      max-width: 660px;
+      font-size: 1.08rem;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 19px;
+      border-radius: 6px;
+      font-weight: 750;
+      font-size: 0.9rem;
+      transition: transform 0.2s, background 0.2s;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #117772;
+    }
+
+    .btn-outline {
+      border-color: rgba(255, 255, 255, 0.35);
+      color: white;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .hero-tags span {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 5px 10px;
+      border-radius: 4px;
+      color: #dce8f0;
+      font-size: 0.78rem;
+    }
+
+    .profile-wrap {
+      justify-self: end;
+      width: min(100%, 350px);
+    }
+
+    .profile-frame {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .profile-frame img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: 50% 50%;
+      image-orientation: from-image;
+      border-radius: 7px;
+      background: var(--navy-light);
+    }
+
+    .profile-caption {
+      text-align: center;
+      color: #d0dbe5;
+      font-size: 0.82rem;
+      margin-top: 13px;
+    }
+
+    /* Sections */
+
+    section {
+      padding: 76px 0;
+    }
+
+    .content-section {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-muted {
+      background: var(--section-muted);
+    }
+
+    .section-white {
+      background: var(--white);
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 25px;
+      margin-bottom: 32px;
+    }
+
+    .section-label {
+      color: var(--teal);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      line-height: 1.2;
+      letter-spacing: -0.8px;
+    }
+
+    .section-intro {
+      max-width: 590px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Research interests */
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .value-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 27px;
+      border-radius: 9px;
+      box-shadow: var(--shadow);
+    }
+
+    .value-number {
+      color: var(--teal);
+      font-weight: 850;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+    }
+
+    .value-card h3 {
+      color: var(--navy);
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .value-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Education and professional experience */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 65px;
+      align-items: start;
+    }
+
+    .about-aside {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .education-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 24px 26px;
+      background: var(--navy);
+      color: white;
+    }
+
+    .education-icon {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      color: #92eee3;
+      background: var(--navy-light);
+      border: 1px solid #526e83;
+      border-radius: 10px;
+    }
+
+    .education-kicker {
+      color: #b8ccd9;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .education-header h2 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      letter-spacing: -0.3px;
+    }
+
+    .education-timeline {
+      list-style: none;
+      padding: 26px 26px 24px;
+    }
+
+    .education-item {
+      position: relative;
+      padding: 0 0 26px 24px;
+      border-left: 1px solid var(--border);
+      margin-left: 5px;
+    }
+
+    .education-item:last-child {
+      padding-bottom: 0;
+      border-left-color: transparent;
+    }
+
+    .education-item::before {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: -5px;
+      width: 9px;
+      height: 9px;
+      background: var(--teal);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px var(--teal-light);
+    }
+
+    .education-dates {
+      color: var(--muted);
+      font-size: 0.73rem;
+      font-weight: 600;
+      line-height: 1.6;
+      margin-bottom: 7px;
+    }
+
+    .education-item h3 {
+      color: var(--navy);
+      font-size: 1.06rem;
+      line-height: 1.35;
+      letter-spacing: -0.2px;
+      margin-bottom: 7px;
+    }
+
+    .education-degree {
+      color: var(--text);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .education-minor {
+      color: var(--muted);
+      font-size: 0.79rem;
+      margin-top: 5px;
+    }
+
+    .education-gpa {
+      color: var(--teal);
+      font-size: 0.78rem;
+      margin-top: 8px;
+    }
+
+    .education-recognition {
+      margin: 0 20px 20px;
+      padding: 15px 16px;
+      background: var(--teal-light);
+      border: 1px solid #b9ded8;
+      border-radius: 8px;
+      color: var(--teal);
+    }
+
+    .education-honors-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .education-honors-heading svg {
+      flex-shrink: 0;
+    }
+
+    .education-honors-heading h3 {
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .education-honors {
+      display: grid;
+      gap: 7px;
+      list-style: none;
+    }
+
+    .education-honors li {
+      position: relative;
+      padding-left: 12px;
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .education-honors li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.6em;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .education-honors span {
+      color: #3a655f;
+      font-weight: 400;
+    }
+
+    @media (max-width: 900px) and (min-width: 761px) {
+      .about-grid {
+        grid-template-columns: minmax(280px, 1fr) minmax(0, 1.35fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media print {
+      .about-aside {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .education-header,
+      .education-icon,
+      .education-recognition {
+        background: white;
+        color: #10243a;
+      }
+
+      .education-kicker,
+      .education-honors span {
+        color: #34485c;
+      }
+    }
+
+    .professional-experience .experience-item:not(:last-child) {
+      padding-bottom: 22px;
+    }
+
+    /* Projects */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: #8accc6;
+    }
+
+    .project-type {
+      display: inline-block;
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 10px;
+    }
+
+    .project-card h3 {
+      color: var(--navy);
+      font-size: 1.2rem;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.91rem;
+      margin-bottom: 16px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      list-style: none;
+      margin-bottom: 12px;
+    }
+
+    .project-tags li {
+      background: #edf3f6;
+      color: #34485c;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.73rem;
+    }
+
+    .project-link {
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-top: auto;
+      padding-top: 10px;
+      align-self: flex-start;
+    }
+
+    .project-link:hover {
+      color: var(--navy);
+    }
+
+    /* Presentations */
+
+    .presentation-group + .presentation-group {
+      margin-top: 34px;
+    }
+
+    .presentation-group-title {
+      color: var(--navy);
+      font-size: 1.15rem;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    .poster-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .poster-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 19px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .poster-year {
+      display: inline-block;
+      color: var(--teal);
+      font-weight: 850;
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+    }
+
+    .poster-item h4 {
+      color: var(--navy);
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    .poster-item p {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 4px;
+    }
+
+    .poster-item .presentation-venues {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+    }
+
+    .poster-link {
+      white-space: nowrap;
+      font-weight: 800;
+      color: var(--teal);
+      font-size: 0.87rem;
+    }
+
+    .poster-link:hover {
+      color: var(--navy);
+    }
+
+    /* Skills */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 23px;
+    }
+
+    .skill-group h3 {
+      color: var(--navy);
+      font-size: 1rem;
+      margin-bottom: 13px;
+    }
+
+    .skill-group p {
+      color: var(--muted);
+      font-size: 0.87rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 15px;
+    }
+
+    .skill-tags span {
+      background: #edf3f6;
+      color: #34485c;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    /* Experience */
+
+    .experience-list {
+      display: grid;
+      gap: 0;
+      border-left: 2px solid var(--border);
+      margin-left: 8px;
+    }
+
+    .experience-item {
+      padding: 0 0 30px 28px;
+      position: relative;
+    }
+
+    .experience-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .experience-item::before {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: var(--teal);
+      border: 3px solid var(--background);
+      border-radius: 50%;
+      left: -8px;
+      top: 5px;
+    }
+
+    .experience-item h3 {
+      color: var(--navy);
+      font-size: 1.08rem;
+    }
+
+    .experience-meta {
+      color: var(--teal);
+      font-size: 0.84rem;
+      font-weight: 750;
+      margin: 4px 0 8px;
+    }
+
+    .experience-item p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 800px;
+    }
+
+    /* Featured research and student leadership */
+
+    .research-leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .research-feature {
+      display: flex;
+      flex-direction: column;
+      background: var(--navy);
+      color: white;
+      border: 1px solid var(--navy-light);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .research-feature .section-label {
+      color: #92eee3;
+      margin-bottom: 10px;
+    }
+
+    .research-feature h3 {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      line-height: 1.25;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .research-affiliation {
+      color: #d0dbe5;
+      font-size: 0.86rem;
+      margin-bottom: 18px;
+    }
+
+    .research-summary {
+      color: #e4edf3;
+      font-size: 0.96rem;
+      margin-bottom: 22px;
+    }
+
+    .research-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      padding: 18px 0;
+      border-top: 1px solid #486175;
+      border-bottom: 1px solid #486175;
+      margin-bottom: 22px;
+    }
+
+    .research-highlights dt {
+      color: #92eee3;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .research-highlights dd {
+      color: #d0dbe5;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .research-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+      margin-top: auto;
+    }
+
+    .research-actions .project-link {
+      color: #92eee3;
+      margin: 0;
+      padding: 0;
+      align-self: center;
+    }
+
+    .research-actions .project-link:hover {
+      color: white;
+    }
+
+    .research-feature a:focus-visible {
+      outline-color: #ffd6a1;
+    }
+
+    .leadership-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 10px;
+      padding: 20px 24px;
+    }
+
+    .leadership-summary {
+      min-width: 0;
+    }
+
+    .leadership-card h3 {
+      color: var(--navy);
+      font-size: 1.1rem;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .leadership-meta {
+      color: var(--muted);
+      font-size: 0.79rem;
+      margin-bottom: 8px;
+    }
+
+    .leadership-description {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .leadership-card .project-link {
+      display: inline-block;
+      flex-shrink: 0;
+      margin-top: 0;
+      padding-top: 0;
+    }
+
+    @media (max-width: 900px) {
+      .research-leadership-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .leadership-card {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .research-feature {
+        padding: 24px;
+      }
+
+      .research-highlights {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media print {
+      .research-leadership-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .research-feature,
+      .leadership-card {
+        background: white;
+        color: #10243a;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .research-feature .section-label,
+      .research-affiliation,
+      .research-summary,
+      .research-highlights dt,
+      .research-highlights dd,
+      .research-actions .project-link {
+        color: #10243a;
+      }
+
+      .research-highlights {
+        border-color: var(--border);
+      }
+
+      .research-actions .btn-primary {
+        background: white;
+        color: #10243a;
+        border-color: var(--border);
+      }
+    }
+
+    /* Research resources and professional development */
+
+    .resource-placeholders {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .resource-placeholder {
+      display: inline-block;
+      padding: 5px 9px;
+      border: 1px dashed #a9b7c4;
+      border-radius: 5px;
+      background: var(--background);
+      color: var(--muted);
+      font-size: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .research-feature .resource-placeholder {
+      background: var(--navy-light);
+      color: #d0dbe5;
+      border-color: #607a8e;
+    }
+
+    .credentials-block {
+      border-top: 1px solid var(--border);
+      margin-top: 26px;
+      padding-top: 24px;
+    }
+
+    .credentials-block > h3 {
+      color: var(--navy);
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .credential-group h4 {
+      color: var(--teal);
+      font-size: 0.83rem;
+      margin-bottom: 10px;
+    }
+
+    .credential-list {
+      display: grid;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .credential-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      color: var(--text);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .credential-year {
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 680px) {
+      .credentials-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media print {
+      .research-feature .resource-placeholder {
+        background: white;
+        color: #10243a;
+        border-color: var(--border);
+      }
+    }
+
+    /* Contact */
+
+    .contact-section {
+      background: var(--navy);
+      color: white;
+    }
+
+    .contact-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .contact-section .section-label {
+      color: #77d7ce;
+    }
+
+    .contact-section h2 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .contact-section p {
+      color: #d0dbe5;
+      max-width: 620px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Footer */
+
+    footer {
+      background: #0b1928;
+      color: #aebdca;
+      padding: 24px 0;
+      font-size: 0.8rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.4fr 0.7fr;
+        gap: 30px;
+      }
+
+      .about-grid {
+        gap: 30px;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(100% - 30px, var(--max-width));
+      }
+
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px 0;
+        gap: 12px;
+      }
+
+      .nav-links {
+        gap: 12px 17px;
+        font-size: 0.82rem;
+      }
+
+      .hero {
+        padding: 60px 0;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .projects-grid,
+      .value-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        letter-spacing: -1.2px;
+      }
+
+      .profile-wrap {
+        justify-self: center;
+        width: min(100%, 320px);
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .poster-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media print {
+      .navbar,
+      .hero-actions,
+      .contact-actions,
+      footer {
+        display: none;
+      }
+
+      body {
+        background: white;
+      }
+
+      section,
+      .content-section,
+      .hero,
+      .contact-section {
+        padding: 25px 0;
+        background: white;
+        color: #10243a;
+      }
+
+      .hero-description,
+      .contact-section p,
+      .experience-description {
+        color: #34485c;
+      }
+
+      .hero h1 span,
+      .eyebrow {
+        color: #168c87;
+      }
+
+      .project-card,
+      .value-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+
+    /* Hero portrait and responsive presentation. */
+    .hero-grid { grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); }
+    .hero-actions { margin-bottom: 0; }
+    .experience-item .project-link { display: inline-block; }
+    .skill-group h3 { line-height: 1.35; }
+    .contact-actions { flex-shrink: 0; }
+    .skip-link { position: fixed; left: 12px; top: -100px; z-index: 200; padding: 8px 14px; background: white; color: var(--navy); }
+    .skip-link:focus { top: 8px; }
+    a:focus-visible { outline: 3px solid #a54c00; outline-offset: 4px; }
+    .hero a:focus-visible, .contact-section a:focus-visible, footer a:focus-visible { outline-color: #ffd6a1; }
+    .project-link, .poster-link { text-decoration: underline; text-underline-offset: 0.2em; }
+    @media (max-width: 680px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero { padding: 44px 0; }
+      .hero-grid { gap: 32px; }
+      .navbar { position: static; }
+      html { scroll-padding-top: 16px; }
+      .nav-inner { gap: 8px; }
+      .nav-links { row-gap: 6px; }
+      .contact-actions { flex-shrink: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .project-card { transition: none; }
+      .btn:hover, .project-card:hover { transform: none; }
+    }
+    @media print {
+      .navbar, .skip-link, .hero-actions, .contact-actions { display: none; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 12px; }
+      .profile-wrap { display: none; }
+      .about-aside { background: white; color: #10243a; }
+      .poster-item, .experience-item { break-inside: avoid; }
+    }
+  </style>
 </head>
+
 <body>
-    <header class="header">
-        <div class="container">
-            <a href="index.html" class="logo">Anthony Wolfe</a>
-            <nav class="navbar">
-                <ul>
-                    <li><a href="index.html" class="active">Home</a></li>
-                    <li><a href="about.html">About Me</a></li>
-                    <li><a href="contact.html">Contact Me</a></li>
-                    <li><a href="blog.html">Blog Posts</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">ANTHONY <span>WOLFE</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#experience">Research</a>
+        <a href="#about">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#posters">Presentations</a>
+        <a href="#skills">Skills</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-    <section id="home" class="hero-section">
-        <div class="hero-content">
-            <h1>Welcome to my Portfolio hosted via GitHub Pages</h1>
-            <p>Software Developer Intern @ City of Long Beach | Data Science & Math @ Cal Poly Humboldt | Certified Power Platform Developer | LBCC & NCAS Alumni | Machine Learning Engineer</p><br/>
-            <p>(I'm on the left in case you're wondering)</p>
-            <div class="hero-buttons">
-                <a href="#about" class="button hero-button">Overview & Profile</a>
-                <a href="#services" class="button hero-button">Projects & Feats</a>
-            </div>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Software development · Data science · Applied mathematics</p>
+          <h1 id="hero-title">Anthony <span>Wolfe</span></h1>
+          <p class="hero-description">I study mathematics and data science at Cal Poly Humboldt and work as a software developer intern for the City of Long Beach. I build practical data tools and am interested in understanding how machine learning models work.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#experience">Explore my research <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-outline" href="https://github.com/toritotony">View my GitHub <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="docs/Anthony%20Wolfe%20CV.pdf" download="Anthony-Wolfe-CV.pdf">Download CV <span aria-hidden="true">&darr;</span></a>
+          </div>
         </div>
+        <figure class="profile-wrap">
+          <div class="profile-frame">
+            <img src="images/goldengate.jpg" width="3024" height="4032" alt="Anthony Wolfe with the Golden Gate Bridge in the background" fetchpriority="high" decoding="async">
+          </div>
+          <figcaption class="profile-caption">At the Golden Gate Bridge</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <section id="services" class="services-section">
-        <h1>Projects | Achievements</h1><br/>
-        <div class="service-cards">
-            <div class="service-card">
-                <i class="fas fa-laptop-code"></i>
-                <h3>Computer Science & Software Engineering</h3><br/>
-                <h4><a href="https://github.com/toritotony/hackathon2025">Web App with Interactive Map and CRUD Admin Portal</a></h4>
-                <p>Two Web Applications utilizing JavaScript, PHP, HTML, CSS, and Oracle SQL to allow a non profit organization to authenticate into an admin center to input details of conservation properties, followed with an interactive dynamic map for their webpage that is based off the SQL database. This project was part of the HSU CS Club's annual hackathon, this year we focused on social good. </p><br/>
-                <h4><a href="https://github.com/toritotony/RAG-Financial-Analyst" class="header-link">RAG Financial Analyst & Report Generator</a></h4>
-                <p>This web application is hosted by Streamlit and is responsible for providing retail investors with quick information on assets, stocks, sectors, and compares assets to help individuals make informed decisions</p><br/>
-                <h4><a href="https://github.com/toritotony/Pinecone-Langchain-Search-Engine" class="header-link">Web Application for multimedia RAG</a></h4>
-                <p>Python driven Flask application that allows the user to submit different forms of media (file, link-to-file, link-to-video) to "ask it" questions. Uses OpenAI's GPT 3.5 Turbo Model and was temporarily deployed with CI/CD through Github Actions and Azure Web Apps.</p><br/>
-                <h4><a href="https://github.com/toritotony/OpenAI-Voice-Assistant" class="header-link">OpenAI Voice Activated Assistant</a></h4>
-                <p>This Flask-based web application provides users the ability to input a voice recording through the device's microphone, and receive an audible output that reads a response given by OpenAI. Think of it as a verbal conversation with ChatGPT instead of textual.</p><br/>
-                <h4><a href="https://1drv.ms/w/s!AqBSfVA-oIGrmc4Y2fmWdPehecQqeg?e=iT1igr" class="header-link">Azure Web App Auto-Deployment via Github Actions</a></h4>
-                <p>Utilized Azure App Service and Web Apps, along with GitHub Actions to auto deploy flask-based web applications from development to production for every branch commit. It delegates authority to a service principal to execute this, and relies on stored secrets and API keys to run the required logic.</p><br/>
+    <section class="content-section section-muted" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-heading"><h2 id="experience-title">Research</h2></div>
+        <div class="research-leadership-grid">
+          <article class="research-feature" id="cmu-research" aria-labelledby="cmu-research-title">
+            <p class="section-label">Featured research &middot; Carnegie Mellon University</p>
+            <h3 id="cmu-research-title">Investigating introspection in language models</h3>
+            <p class="research-affiliation">Undergraduate researcher &middot; NeuroAgents Lab &middot; Summer 2026</p>
+            <p class="research-summary">Working with Aran Nayebi, I investigated introspective behavior in language models by testing whether Gemma could identify concepts represented by injected steering vectors.</p>
+            <dl class="research-highlights">
+              <div>
+                <dt>Methods</dt>
+                <dd>Activation steering, ablation, and activation patching.</dd>
+              </div>
+              <div>
+                <dt>Research program</dt>
+                <dd>10-week, NIH-funded program at CMU&rsquo;s Neuroscience Institute.</dd>
+              </div>
+            </dl>
+            <div class="research-actions">
+              <a class="btn btn-primary" href="https://www.cmu.edu/ni/academics/undergrad/summer-research-program-neural-computation2026-summer-upnc-0#:~:text=Large%20language%20models%20sometimes%20report">Read the CMU project <span aria-hidden="true">&nearr;</span></a>
+              <a class="project-link" href="#research-presentations-title">Posters &amp; talks <span aria-hidden="true">&darr;</span></a>
             </div>
-            <div class="service-card">
-                <i class="fas fa-calculator"></i>
-                <h3>Mathematics</h3><br/>
-                <h4><a href="https://toritotony.github.io" class="header-link">Snowflake Airline Gate Assignment Optimization using Linear Programming</a></h4>
-                <p>This project aims to automate a previously manual process that takes three datasets from airlines monthly with flight information, and transforms it into a dataset with features relevant to their reporting. In this process, it will be using a PuLP algorithm to optimize the assignment of these flights to certain gates. </p><br/>
-                <h4><a href="https://github.com/toritotony/ODE-Budworm-Bifurcation-Diagram" class="header-link">Budworm Bifurcation Diagram using Python for ODE class</a></h4>
-                <p>A repository that allows you to generate two bifurcation diagrams (2D and 3D versions) of the budworm population model, which is an adjusted version of the logistic population model. More information below which describes how we arrive at the equations that describe the bifurcation values in terms of the growth rate and maximum capacity. Keep in mind that we start by expressing our desire to search for equilibrium values by setting our ODE to zero. </p><br/>
-                <h4><a href="https://photos.app.goo.gl/Ah527bbTzvAxUi3CA" class="header-link">Cal Poly Humboldt's Integration Bee</a></h4>
-                <p>During my first semester at Cal Poly Humboldt, I signed up and won a math competition hosted on campus, called an intgeration bee. This competition involves solving integrals, which are mathematical equations that have solving methods which are introduced in the first two semesters of Calculus.</p><br/>
-                <h4><a href="https://github.com/toritotony/ODE-Slope-Fields" class="header-link">ODE Slope Field Generator Script</a></h4>
-                <p>As a way to speed up the process of interpreting the long term behavior of a ordinary differential equation, I developed a python script which utilizes sympy and matplotlib to intepret a user-input as an equation and display a download-friendly plot which provides qualitative information on the equations.</p>
+            <div class="resource-placeholders" aria-label="CMU research resources">
+              <span class="resource-placeholder">CMU poster &mdash; link pending</span>
+              <span class="resource-placeholder">Recorded talk &mdash; link pending</span>
             </div>
-            <div class="service-card">
-                <i class="fas fa-brain"></i>
-                <h3>Data Science & Machine Learning</h3><br/>
-                <h4><a href="https://github.com/toritotony/datathon4justice" class="header-link">Datathon4Justice by Qside 2024</a></h4>
-                <p>Participated in a rigorous program where individuals are grouped to suggest solutions to a probelm by drilling into public data sets and extracting insights. My group was responsible for exploring data related to the following description; ACT NOW and QSIDE collaborate with diverse communities to develop data-driven, evidence-based approaches to public safety, addressing issues like gun violence and the opioid crisis through data collection, cleaning, and Tableau visualizations to support community strategies. </p><br/>
-                <h4><a href="https://github.com/toritotony/Data271FinalProject" class="header-link">EDA on Climate Change Impact on Hawk Migration</a></h4>
-                <p>This project seeks to explore and evaluate the relationship between atmospheric and weather conditions and the migratory behavior of Swainson Hawks in California and Nevada. By integrating meteorological data and ecological records, the goal is to identify environmental triggers or correlations that influence migratory timing, direction, and population distribution.</p><br/>
-                <h4><a href="https://github.com/toritotony/asa-datafest-sac-state" class="header-link">American Statistical Association's DataFest @ Sac State 2025</a></h4>
-                <p>This project seeks to explore and evaluate the relationship between atmospheric and weather conditions and the migratory behavior of Swainson Hawks in California and Nevada. By integrating meteorological data and ecological records, the goal is to identify environmental triggers or correlations that influence migratory timing, direction, and population distribution.</p><br/>
-                <h4><a href="https://github.com/toritotony/ASAdatachallenge24" class="header-link">American Statistical Institute's Data Challenge 2024</a></h4>
-                <p>As a way to receive extra credit in my Data Science course, I explored LAPD Call for Service data and extracted descriptive statistics to help me suggest better allocation of resources. The project is unfinished but was submitted to ASA for the Fall 2024 Data Challenge. </p><br/>
+          </article>
+          <article class="research-feature" id="humboldt-research" aria-labelledby="humboldt-research-title">
+            <p class="section-label">Featured research &middot; Cal Poly Humboldt</p>
+            <h3 id="humboldt-research-title">Microglia &amp; neuroinflammation</h3>
+            <p class="research-affiliation">Researcher &middot; Mathematical biology and single-cell analysis</p>
+            <p class="research-summary">At Cal Poly Humboldt, I studied microglial states through two distinct approaches: simulations of cell interactions and analysis of single-cell gene expression.</p>
+            <dl class="research-highlights">
+              <div>
+                <dt>Cell-interaction modeling</dt>
+                <dd>ODEs and a Python/Mesa agent-based model of microglia, neurons, astrocytes, and amyloid.</dd>
+              </div>
+              <div>
+                <dt>Gene-expression analysis</dt>
+                <dd>PCA, UMAP, and Leiden clustering of single-cell RNA-sequencing data.</dd>
+              </div>
+            </dl>
+            <div class="research-actions">
+              <a class="btn btn-primary" href="https://digitalcommons.humboldt.edu/ideafest2026/170/">Modeling poster <span aria-hidden="true">&nearr;</span></a>
+              <a class="project-link" href="https://digitalcommons.humboldt.edu/ideafest2026/87/">Gene-expression poster <span aria-hidden="true">&nearr;</span></a>
             </div>
-            <div class="service-card">
-                <i class="fas fa-cloud"></i>
-                <h3>Cloud Software Development</h3><br/>
-                <h4><a href="https://toritotony.github.io" class="header-link">Snowflake Semantic View for LB Employee Demographics Data</a></h4>
-                <p>The Semantic View Object offered by Snowflake allows us to provide context and structure to a specific view of data or database. This can benefit us when we decide to develop RAG applications using Snowflake LLMs and importing into BI platforms. </p><br/>
-                <h4><a href="https://toritotony.github.io" class="header-link">Snowflake Airline Data Processing and Gate Assignment Optimization</a></h4>
-                <p>This project aims to automate a previously manual process that takes three datasets from airlines monthly with flight information, and transforms it into a dataset with features relevant to their reporting. In this process, it will be using a PuLP algorithm to optimize the assignment of these flights to certain gates. </p><br/>
-                <h4><a href="https://1drv.ms/w/s!AqBSfVA-oIGrm794f-3Kvu-vNamyUA?e=18e9vX" class="header-link">Power Platform Solution for Citywide 2030 Strategic Vision Plan</a></h4>
-                <p>This low code solution leveraged Power Apps, Power Automate, and SharePoint Lists to allow department employees at the City of Long Beach to submit records relating to action items, accomplishments and notes for the City's 2030 Strategic Vision.</p><br/>
-                <h4><a href="https://1drv.ms/w/s!AqBSfVA-oIGrm795GdHdW6MGmJayXA?e=l5urld" class="header-link">Power Platform Multistage Approval Flows w/ Additional Recurring Flows</a></h4>
-                <p>Provided city managers with the ability to review grants submitted through Microsoft Forms while approving the grant request and assigning it to the next individual required to accept or reject. Can also restart approval through button in SharePoint list, and two flows run daily to check for granted awards and deadline dates.</p><br/>
+            <div class="resource-placeholders" aria-label="Humboldt research resources">
+              <span class="resource-placeholder">Model code &mdash; link pending</span>
+              <span class="resource-placeholder">Gene-expression code &mdash; link pending</span>
             </div>
+          </article>
         </div>
+        <article class="leadership-card" aria-labelledby="club-leadership-title">
+          <div class="leadership-summary">
+            <p class="section-label">Leadership</p>
+            <h3 id="club-leadership-title">Vice president &middot; Data Science Club</h3>
+            <p class="leadership-meta">Cal Poly Humboldt &middot; March 2026 &ndash; present</p>
+            <p class="leadership-description">I organize student projects and lead workshops on tools such as GitHub.</p>
+          </div>
+          <a class="project-link" href="https://cph-datascience.github.io/">Club projects, photos &amp; workshops <span aria-hidden="true">&nearr;</span></a>
+        </article>
+        <!--
+        RECOMMENDATIONS PLACEHOLDER
+        Add a verified quotation and accurate attribution from a supervisor or research PI.
+        Duplicate the figure for an additional recommendation.
+        <aside class="recommendations" aria-labelledby="recommendations-title">
+          <h3 id="recommendations-title">Recommendations</h3>
+          <figure>
+            <blockquote><p>[Exact quotation]</p></blockquote>
+            <figcaption>[Supervisor or research PI name] &middot; [Role], [Organization]</figcaption>
+          </figure>
+        </aside>
+        -->
+      </div>
     </section>
 
-    <section id="about" class="about-section">
-        <h2>Technical Overview | Resume | Socials </h2><br/>
-        <p>
-            Software Developer Intern at City of Long Beach, currently with an AS in Mathematics, pursuing my Bachelor's in Data Science and Mathematics with a concentration in Computer Science. My current objective is to become a machine learning engineer; I have some experience implementing ML models with mathematics, statistics, raw data sets, and software libraries.
-        </p><br/>
-        <ul>
-            <li><b>Software Development:</b> APIs, GitHub, HTML, CSS, PHP, JavaScript, Python, C++, SQL, PL/SQL, Azure, Power Platform, Salesforce, CI/CD, OOP, Web Development & Hosting</li>
-            <li><b>Machine Learning & Data Science:</b> Hypothesis Testing, Bootstrapping, Regression, KNN, Bayesian Classifier, Pandas, Matplotlib, Seaborn, Plotnine, Regex, Power BI, Scikit-learn, R Studio, Jupyter, NumPy, BeautifulSoup, Snowflake</li>
-            <li><b>Applied Mathematics:</b> Statistics, Probability, Ordinary Differential Equations, Linear Algebra, Vector Calculus, Integral Calculus, Differentiable Calculus, Discrete Mathematics</li>
-        </ul><br/>
-        <p>
-            <b>Resume:</b><a href="https://1drv.ms/w/s!AqBSfVA-oIGroaFgMJnIE-i_n0bW1A?e=dA6Sxh"> Anthony Wolfe Viewable Resume 2025</a><br/>
-            <b>GitHub:</b> <a href="https://github.com/toritotony">https://github.com/toritotony</a><br/>
-            <b>LinkedIn:</b> <a href="https://www.linkedin.com/in/anthony-wolfe-102296237/">https://www.linkedin.com/in/anthony-wolfe-102296237</a>
-        </p>
-    </section>    
-
-    <footer class="footer">
-        <div class="container">
-            <ul class="social-icons">
-                <li><a href="https://github.com/toritotony"><i class="fab fa-github"></i></a></li>
-                <li><a href="https://www.linkedin.com/in/anthony-wolfe-102296237/"><i class="fab fa-linkedin-in"></i></a></li>
+    <section id="about" class="content-section section-white" aria-label="Education and experience">
+      <div class="container about-grid">
+        <aside class="about-aside" id="education" aria-labelledby="education-title">
+          <div class="education-header">
+            <span class="education-icon" aria-hidden="true">
+              <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m2 9 10-5 10 5-10 5L2 9Z"/>
+                <path d="M6 11v6c3.5 2.5 8.5 2.5 12 0v-6M22 9v7"/>
+              </svg>
+            </span>
+            <div>
+              <p class="education-kicker">Academic background</p>
+              <h2 id="education-title">Education</h2>
+            </div>
+          </div>
+          <ol class="education-timeline" aria-label="Education, most recent first">
+            <li class="education-item">
+              <p class="education-dates">Fall 2024 &ndash; Spring 2027 (expected)</p>
+              <h3>Cal Poly Humboldt</h3>
+              <p class="education-degree">B.S. in Mathematics &amp; Data Science</p>
+              <p class="education-minor">Minor in Computer Science</p>
+              <p class="education-gpa">Humboldt GPA: <strong>3.99/4.00</strong></p>
+            </li>
+            <li class="education-item">
+              <p class="education-dates">Spring 2021 &ndash; Summer 2024</p>
+              <h3>Long Beach City College</h3>
+              <p class="education-degree">A.S. in Mathematics</p>
+            </li>
+          </ol>
+          <div class="education-recognition">
+            <div class="education-honors-heading">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="5"/>
+                <path d="m8.5 12-1 9 4.5-3 4.5 3-1-9"/>
+              </svg>
+              <h3 id="education-honors-title">Selected honors</h3>
+            </div>
+            <ul class="education-honors" aria-labelledby="education-honors-title">
+              <li>McNair Scholar</li>
+              <li>Presidential Scholar <span>&middot; 4 semesters</span></li>
+              <li>Outstanding Student Researcher <span>&middot; 2026</span></li>
+              <li>Integration Bee winner <span>&middot; 2024</span></li>
+              <li>Hackathon for Social Good <span>&middot; 2nd place, 2025</span></li>
             </ul>
+          </div>
+        </aside>
+        <div class="professional-experience">
+          <div class="section-heading"><h2 id="professional-experience-title">Professional experience</h2></div>
+          <div class="experience-list">
+            <article class="experience-item" id="city-experience">
+              <h3>Software developer intern</h3>
+              <p class="experience-meta">City of Long Beach, March 2022 - present</p>
+              <p class="experience-description">Build applications and data pipelines for strategic planning, airport workflows, and city initiative reporting.</p>
+            </article>
+            <article class="experience-item" id="humboldt-web-experience">
+              <h3>Web administrator and developer intern</h3>
+              <p class="experience-meta">World Cultures Department, Cal Poly Humboldt, April 2025 - present</p>
+              <p class="experience-description">Converted a faculty-authored textbook into a WordPress resource and managed its layout, hosting, backups, and migration.</p>
+            </article>
+            <article class="experience-item" id="humboldt-transfer-research">
+              <h3>Researcher &middot; STEM education</h3>
+              <p class="experience-meta">Cal Poly Humboldt, November 2025 - May 2026</p>
+              <p class="experience-description">Analyzed Reddit data on post-transfer student performance and helped prepare a STEM education manuscript in LaTeX.</p>
+            </article>
+            <article class="experience-item" id="humboldt-microglia-research">
+              <h3>Researcher &middot; Microglial modeling</h3>
+              <p class="experience-meta">Cal Poly Humboldt, September 2025 - May 2026</p>
+              <p class="experience-description">Developed ODE and agent-based models of microglial responses, using parameter sweeps to examine inflammatory behavior.</p>
+            </article>
+          </div>
+          <!--
+          MANUSCRIPT PLACEHOLDER
+          Confirm the current title, author list, and status before enabling this block.
+          Duplicate the entry if both Humboldt research projects have manuscripts to list.
+          <div class="manuscript-note" aria-labelledby="manuscripts-title">
+            <h3 id="manuscripts-title">Manuscripts</h3>
+            <p><strong>[Confirmed manuscript title]</strong><br>
+              [Authors] &middot; [Current status, such as in preparation]<br>
+              [Journal or preprint details, if confirmed]
+            </p>
+          </div>
+          -->
         </div>
-    </footer>
+      </div>
+    </section>
+
+    <section class="content-section section-muted" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="projects-title">Projects</h2>
+          <a class="poster-link" href="https://github.com/toritotony">More projects on GitHub <span aria-hidden="true">&nearr;</span></a>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <span class="project-type">Web development &middot; Team project</span>
+            <h3>Conservation map &amp; staff portal</h3>
+            <p>Built a connected map and admin portal with a team so land trust staff could maintain property details and photos without writing SQL.</p>
+            <ul class="project-tags" aria-label="Technologies">
+              <li>Leaflet</li><li>PHP</li><li>Oracle</li>
+            </ul>
+            <a class="project-link" href="https://github.com/toritotony/hackathon2025">Explore the map and portal <span aria-hidden="true">&nearr;</span></a>
+          </article>
+          <article class="project-card">
+            <span class="project-type">Optimization &middot; City of Long Beach</span>
+            <h3>Airport gate assignment</h3>
+            <p>Formulated and solved a linear programming model for assigning flights to gates under operational and scheduling constraints.</p>
+            <ul class="project-tags" aria-label="Technologies">
+              <li>Python</li><li>PuLP</li><li>Snowflake</li>
+            </ul>
+          </article>
+          <article class="project-card">
+            <span class="project-type">Data engineering &middot; City of Long Beach</span>
+            <h3>City initiative data pipeline</h3>
+            <p>Built an automated pipeline that consolidates initiative records into a shared dataset for city staff and public-facing views.</p>
+            <ul class="project-tags" aria-label="Technologies">
+              <li>Python</li><li>Snowflake SQL</li><li>Terraform</li>
+            </ul>
+          </article>
+          <article class="project-card">
+            <span class="project-type">Machine learning &middot; Personal project</span>
+            <h3>Question answering over files &amp; videos</h3>
+            <p>Built a Flask app that retrieves passages from documents and video transcripts to answer questions, with deployment to Azure.</p>
+            <ul class="project-tags" aria-label="Technologies">
+              <li>Flask</li><li>Pinecone</li><li>Azure</li>
+            </ul>
+            <a class="project-link" href="https://github.com/toritotony/Pinecone-Langchain-Search-Engine">Explore the retrieval app <span aria-hidden="true">&nearr;</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="posters" class="content-section section-white" aria-labelledby="posters-title">
+      <div class="container">
+        <div class="section-heading"><h2 id="posters-title">Presentations</h2></div>
+        <div class="presentation-group">
+          <h3 class="presentation-group-title" id="research-presentations-title">Research presentations</h3>
+          <div class="poster-list">
+            <article class="poster-item">
+              <div>
+                <span class="poster-year">Poster &middot; September 2026 &middot; McNair Scholars Research Conference</span>
+                <h4>Tracing Internal Features Behind Introspective Self-Reports and Functional Emotion in Language Models</h4>
+                <p>Poster presentation · Albuquerque, New Mexico</p>
+                <p class="presentation-venues">Also presented this research at CMU&rsquo;s Computational Neuroscience Day.</p>
+              </div>
+              <a class="poster-link" href="https://mcnair.unm.edu/conference/poster-presentation-session-1.html">Conference listing <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="poster-item">
+              <div>
+                <span class="poster-year">Research talk &middot; Virtual symposium</span>
+                <h4>3-Minute Research Talk Virtual Symposium</h4>
+                <p>Presented my CMU language model research in a three-minute talk.</p>
+              </div>
+            </article>
+            <article class="poster-item">
+              <div>
+                <span class="poster-year">Poster &middot; May 2026 &middot; Cal Poly Humboldt IdeaFest</span>
+                <h4>Understanding Microglial Phenotype Switching Through Dimensionality Reduction and Clustering Analysis</h4>
+                <p>I used single-cell gene expression data to examine how groups of microglia change over time.</p>
+              </div>
+              <a class="poster-link" href="https://digitalcommons.humboldt.edu/ideafest2026/87/">View clustering poster <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="poster-item">
+              <div>
+                <span class="poster-year">Poster &middot; May 2026 &middot; Cal Poly Humboldt IdeaFest</span>
+                <h4>Genetically Driven Lipid Dysfunction and Neuroinflammation: An Agent-Based Model of Alzheimer’s Disease</h4>
+                <p>Collaborative poster with Mack Kona, Sela Raisl, Enrique Lopez, and Kamila Larripa.</p>
+                <p class="presentation-venues">Related poster: <cite>From Lipid Dysfunction to Chronic Neuroinflammation: An Agent-Based Model of Alzheimer&rsquo;s Disease</cite> &mdash; MAA Golden Section Meeting, Santa Clara University &middot; March 2026.</p>
+              </div>
+              <a class="poster-link" href="https://digitalcommons.humboldt.edu/ideafest2026/170/">View modeling poster <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="poster-item">
+              <div>
+                <span class="poster-year">Oral presentation &middot; April 2026 &middot; CSU Research Competition</span>
+                <h4>Agent Based Modeling of Microglial Tissue Scale Interactions</h4>
+                <p>Presented collaborative research on tissue-scale microglial interactions at San Jose State University.</p>
+              </div>
+            </article>
+            <article class="poster-item">
+              <div>
+                <span class="poster-year">Poster &middot; May 2025 &middot; Cal Poly Humboldt Day of Data Science</span>
+                <h4>Climate Change and Hawk Migration Analysis</h4>
+                <p>Poster on weather and Swainson’s hawk migration in California and Nevada.</p>
+              </div>
+              <a class="poster-link" href="https://github.com/toritotony/Data271FinalProject/blob/main/DATA%20271%20Final%20EDA%20Presentation.pdf">View project slides <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+        </div>
+        <div class="presentation-group">
+          <h3 class="presentation-group-title" id="talks-workshops-title">Talks &amp; workshops</h3>
+          <div class="poster-list">
+            <article class="poster-item">
+              <div>
+                <span class="poster-year">Workshop &middot; Fall 2026 &middot; Cal Poly Humboldt</span>
+                <h4>Introduction to GitHub Workshop</h4>
+                <p>Introduced collaborative version control using GitHub Desktop and diagrams.</p>
+              </div>
+            </article>
+            <article class="poster-item">
+              <div>
+                <span class="poster-year">Class talk &middot; April 2026</span>
+                <h4>Our Data Science Experience</h4>
+                <p>With Jonathan Juarez, shared our data science experience with Santa Rosa&rsquo;s introductory data science class.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-muted" id="focus" aria-labelledby="focus-title">
+      <div class="container">
+        <div class="section-heading"><h2 id="focus-title">Research interests</h2></div>
+        <div class="value-grid">
+          <article class="value-card">
+            <h3>Mechanistic interpretability</h3>
+            <p>When an LLM identifies a concept, which internal features contribute to its answer? I use interventions to test whether changing those features changes the response.</p>
+          </article>
+          <article class="value-card">
+            <h3>Learning theory &amp; architecture</h3>
+            <p>I’m interested in how attention mechanisms and network connectivity influence what a model learns, how much computation it needs, and how well it generalizes.</p>
+          </article>
+          <article class="value-card">
+            <h3>Reinforcement learning</h3>
+            <p>How does post-training change the information a language model uses? One question I’d like to study is how reinforcement learning affects which details a model retains in a summary.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="content-section section-white" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-heading"><h2 id="skills-title">Skills</h2></div>
+        <div class="skills-grid">
+          <article class="skill-group"><h3>Software development</h3><div class="skill-tags">
+            <span>Python</span><span>JavaScript</span><span>PHP</span><span>C++</span><span>Flask</span><span>Git</span>
+          </div></article>
+          <article class="skill-group"><h3>Data science &amp; ML</h3><div class="skill-tags">
+            <span>pandas</span><span>NumPy</span><span>scikit-learn</span><span>PyTorch</span><span>Tableau</span>
+          </div></article>
+          <article class="skill-group"><h3>Applied mathematics</h3><div class="skill-tags">
+            <span>Linear programming</span><span>PuLP</span><span>SciPy</span><span>Differential equations</span><span>Agent-based modeling</span>
+          </div></article>
+          <article class="skill-group"><h3>Cloud &amp; data engineering</h3><div class="skill-tags">
+            <span>SQL</span><span>Snowflake</span><span>Azure</span><span>Terraform</span><span>Power Platform</span><span>GitHub Actions</span>
+          </div></article>
+        </div>
+        <div class="credentials-block" aria-labelledby="credentials-title">
+          <h3 id="credentials-title">Credentials &amp; training</h3>
+          <div class="credentials-grid">
+            <div class="credential-group">
+              <h4>Previously earned certifications</h4>
+              <ul class="credential-list">
+                <li><span>Microsoft Power Platform Developer Associate (PL-400)</span><span class="credential-year">2024</span></li>
+                <li><span>Microsoft Power Platform Fundamentals (PL-900)</span><span class="credential-year">2023</span></li>
+                <li><span>Microsoft Power Platform App Maker Associate (PL-100)</span><span class="credential-year">2023</span></li>
+              </ul>
+            </div>
+            <div class="credential-group">
+              <h4>Program &amp; course completion</h4>
+              <ul class="credential-list">
+                <li><span>USC AI &amp; Semiconductors course</span><span class="credential-year">2024</span></li>
+                <li><span>NASA NCAS program</span><span class="credential-year">2022</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div>
+          <h2 id="contact-title">Get in touch</h2>
+          <p>I welcome conversations about software development, data analysis, and applied mathematics. You can reach me at my Humboldt email or find me on LinkedIn.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:aw399@humboldt.edu">Email Anthony</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/anthony-wolfe-102296237">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Anthony Wolfe</p>
+      <div class="footer-links">
+        <a href="https://github.com/toritotony">GitHub</a>
+        <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

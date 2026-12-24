@@ -1,3 +1,20 @@
-theme: minima
-title: My Cool Projects and Notes
-description: A collection of my projects and notes on programming.
+title: Anthony Wolfe
+description: Research, software development, data science, and applied mathematics.
+url: https://toritotony.github.io
+baseurl: ""
+
+# GitHub Pages builds the static portfolio from main at the repository root.
+# Keep local archives, tooling, and repository notes out of the published site.
+exclude:
+  - archive/
+  - node_modules/
+  - venv/
+  - .venv/
+  - dist/
+  - public/build/
+  - server.js
+  - package.json
+  - package-lock.json
+  - yarn.lock
+  - config.env
+  - README.md
