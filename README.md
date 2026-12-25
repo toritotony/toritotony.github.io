@@ -5,6 +5,7 @@ Personal research and software portfolio, published at [toritotony.github.io](ht
 ## Site files
 
 - `index.html`: current portfolio, including its styles.
+- `favicon.svg`: the dark-green `aw` browser-tab icon, matching the header mark.
 - `images/`: portfolio photographs and image assets.
 - `docs/Anthony Wolfe CV.pdf`: downloadable CV.
 - `_config.yml`: site metadata and GitHub Pages exclusions.
